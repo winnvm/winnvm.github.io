@@ -1,0 +1,44 @@
+<script>
+    (function () {
+        if (localStorage.getItem("color-scheme") === null) {
+            const prefersDark =
+                window.matchMedia &&
+                window.matchMedia("(prefers-color-scheme: dark)").matches;
+            localStorage.setItem("color-scheme", prefersDark ? "dark" : "light");
+            localStorage.setItem(
+                "text-scheme",
+                prefersDark ? "Light mode" : "Dark mode"
+            );
+        }
+        jtd.setTheme(localStorage.getItem("color-scheme"));
+
+        /*
+         * nav_footer_custom.html is rendered twice by the theme (sidebar on
+         * desktop, page footer on mobile), and the mobile copy comes after
+         * this script, so wire up every toggle button once the DOM is ready.
+         * Use block comments only: the theme compresses HTML onto one line.
+         */
+        document.addEventListener("DOMContentLoaded", function () {
+            const buttons = document.querySelectorAll(".js-toggle-dark-mode");
+            const setLabel = function (text) {
+                buttons.forEach(function (button) {
+                    button.textContent = text;
+                });
+            };
+            setLabel(localStorage.getItem("text-scheme"));
+
+            buttons.forEach(function (button) {
+                jtd.addEvent(button, "click", function () {
+                    const newColorScheme =
+                        jtd.getTheme() !== "dark" ? "dark" : "light";
+                    const newTextScheme =
+                        newColorScheme === "dark" ? "Light mode" : "Dark mode";
+                    jtd.setTheme(newColorScheme);
+                    setLabel(newTextScheme);
+                    localStorage.setItem("color-scheme", newColorScheme);
+                    localStorage.setItem("text-scheme", newTextScheme);
+                });
+            });
+        });
+    })();
+</script>
