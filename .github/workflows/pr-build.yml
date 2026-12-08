@@ -1,0 +1,38 @@
+# Builds the Jekyll site on pull requests to verify it compiles.
+# Does not deploy; the built site is uploaded as an artifact for inspection.
+name: Build Jekyll site (PR)
+
+on:
+  pull_request:
+    branches: ["master", "develop"]
+
+permissions:
+  contents: read
+
+# Cancel superseded runs for the same PR
+concurrency:
+  group: pr-build-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.2" # Keep in sync with pages.yml
+          bundler-cache: true
+          cache-version: 1
+      - name: Build with Jekyll
+        run: bundle exec jekyll build --strict_front_matter
+        env:
+          JEKYLL_ENV: production
+      - name: Upload built site
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-pr-${{ github.event.pull_request.number }}
+          path: _site
+          retention-days: 7
