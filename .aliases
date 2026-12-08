@@ -3,5 +3,7 @@
 # or visit https://github.com/sebglazebrook/aliases
 
 ---
-run: 
+run:
   command: "bundle exec jekyll clean ; bundle exec jekyll serve --livereload --livereload_port 8888 --draft --host 0.0.0.0"
+build:
+  command: "bundle exec jekyll build"
