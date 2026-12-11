@@ -28,7 +28,7 @@ nav_order: 1
 You can also install silently via `msiexec` and override `NVM_HOME` or `NVM_SYMLINK`:
 
 ```batch
-msiexec /i WinNvm-v2.0.1-win-x64.msi /qn NVM_HOME="C:\Tools\winnvm" NVM_SYMLINK="C:\Tools\nodejs"
+msiexec /i WinNvm-v2.0.2-win-x64.msi /qn NVM_HOME="C:\Tools\winnvm" NVM_SYMLINK="C:\Tools\nodejs"
 ```
 
 ## Option 2: Portable ZIP / Standalone Executable
