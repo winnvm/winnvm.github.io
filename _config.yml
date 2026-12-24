@@ -20,6 +20,8 @@ exclude:
    - LICENSE.txt
    - package.json
    - package-lock.json
+   - Justfile
+   - Makefile
    - Rakefile
    - README.md
    - CODE_OF_CONDUCT.md
