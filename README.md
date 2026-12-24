@@ -1,174 +1,96 @@
-# just-the-docs-template
+# WinNvm Documentation
 
-This is a *bare-minimum* template to create a [Jekyll] site that:
+Source repository for the [WinNvm] documentation website, published at [https://winnvm.github.io](https://winnvm.github.io).
 
-- uses the [Just the Docs] theme;
-- can be built and published on [GitHub Pages];
-- can be built and previewed locally, and published on other platforms.
+Built with [Jekyll] and the [Just the Docs] theme, and deployed automatically with [GitHub Pages] and GitHub Actions.
 
-More specifically, the created site:
+## Prerequisites
 
-- uses a gem-based approach, i.e. uses a `Gemfile` and loads the `just-the-docs` gem;
-- uses the [GitHub Pages / Actions workflow] to build and publish the site on GitHub Pages.
+- Ruby (GitHub Actions builds with Ruby `3.2`)
+- [Bundler]
+- Optionally `make` or [`just`](https://github.com/casey/just) for task shortcuts
 
-To get started with creating a site, simply:
+Dependencies (including `jekyll` and `just-the-docs`) are managed in [`Gemfile`](Gemfile).
 
-1. click "[use this template]" to create a GitHub repository
-2. go to Settings > Pages > Build and deployment > Source, and select GitHub Actions
+## Building and previewing locally
 
-If you want to maintain your docs in the `docs` directory of an existing project repo, see [Hosting your docs from an existing project repo](#hosting-your-docs-from-an-existing-project-repo).
+Run any of the options below from the repository root. The generated site is written to `_site`, and local preview is served at `http://localhost:4000` (with LiveReload on port `8888`).
 
-After completing the creation of your new site on GitHub, update it as needed:
+### Using Bundler
 
-## Replace the content of the template pages
+Install dependencies:
 
-Update the following files to your own content:
+```sh
+bundle install
+```
 
-- `index.md` (your new home page)
-- `README.md` (information for those who access your site repo on GitHub)
+Build the site:
 
-## Changing the version of the theme and/or Jekyll
+```sh
+bundle exec jekyll build
+```
 
-Simply edit the relevant line(s) in the `Gemfile`.
+Validate front matter as CI does on pull requests:
 
-## Adding a plugin
+```sh
+bundle exec jekyll build --strict_front_matter
+```
 
-The Just the Docs theme automatically includes the [`jekyll-seo-tag`] plugin.
+Clean and run locally with live reload (including drafts):
 
-To add an extra plugin, you need to add it in the `Gemfile` *and* in `_config.yml`. For example, to add [`jekyll-default-layout`]:
+```sh
+bundle exec jekyll clean
+bundle exec jekyll serve --livereload --livereload_port 8888 --draft --host 0.0.0.0
+```
 
-- Add the following to your site's `Gemfile`:
+### Using Make
 
-  ```ruby
-  gem "jekyll-default-layout"
-  ```
+Targets are defined in [`Makefile`](Makefile) (`build` and `run` run `install` first):
 
-- And add the following to your site's `_config.yml`:
+```sh
+make install  # Install Ruby gem dependencies
+make build    # Build the Jekyll site
+make run      # Clean and serve locally with live reload
+```
 
-  ```yaml
-  plugins:
-    - jekyll-default-layout
-  ```
+### Using Just
 
-Note: If you are using a Jekyll version less than 3.5.0, use the `gems` key instead of `plugins`.
+Recipes are defined in [`Justfile`](Justfile) (`build` and `run` run `install` first):
 
-## Publishing your site on GitHub Pages
+```sh
+just          # List available recipes
+just install  # Install Ruby gem dependencies
+just build    # Build the Jekyll site
+just run      # Clean and serve locally with live reload
+```
 
-1.  If your created site is `YOUR-USERNAME/YOUR-SITE-NAME`, update `_config.yml` to:
+## Repository structure
 
-    ```yaml
-    title: YOUR TITLE
-    description: YOUR DESCRIPTION
-    theme: just-the-docs
+- [`index.md`](index.md) — Home page
+- `docs/getting_started/` — Installation, configuration, and usage documentation
+- `docs/releases/` — Version-specific release documentation
+- [`_config.yml`](_config.yml) — Jekyll and Just the Docs configuration
+- `_includes/` and [`_sass/custom/custom.scss`](_sass/custom/custom.scss) — Theme customizations (dark/light mode toggle, Ubuntu and Ubuntu Mono fonts, custom footer)
+- `.github/workflows/` — GitHub Actions build and deployment workflows
+- [`Makefile`](Makefile) and [`Justfile`](Justfile) — Local development commands
 
-    url: https://YOUR-USERNAME.github.io/YOUR-SITE-NAME
+## Deployment and CI
 
-    aux_links: # remove if you don't want this link to appear on your pages
-      Template Repository: https://github.com/YOUR-USERNAME/YOUR-SITE-NAME
-    ```
-
-2.  Push your updated `_config.yml` to your site on GitHub.
-
-3.  In your newly created repo on GitHub:
-    - go to the `Settings` tab -> `Pages` -> `Build and deployment`, then select `Source`: `GitHub Actions`.
-    - if there were any failed Actions, go to the `Actions` tab and click on `Re-run jobs`.
-
-## Building and previewing your site locally
-
-Assuming [Jekyll] and [Bundler] are installed on your computer:
-
-1.  Change your working directory to the root directory of your site.
-
-2.  Run `bundle install`.
-
-3.  Run `bundle exec jekyll serve` to build your site and preview it at `localhost:4000`.
-
-    The built site is stored in the directory `_site`.
-
-## Publishing your built site on a different platform
-
-Just upload all the files in the directory `_site`.
-
-## Customization
-
-You're free to customize sites that you create with this template, however you like!
-
-[Browse our documentation][Just the Docs] to learn more about how to use this theme.
-
-## Hosting your docs from an existing project repo
-
-You might want to maintain your docs in an existing project repo. Instead of creating a new repo using the [just-the-docs template](https://github.com/just-the-docs/just-the-docs-template), you can copy the template files into your existing repo and configure the template's Github Actions workflow to build from a `docs` directory. You can clone the template to your local machine or download the `.zip` file to access the files.
-
-### Copy the template files
-
-1.  Create a `.github/workflows` directory at your project root if your repo doesn't already have one. Copy the `pages.yml` file into this directory. GitHub Actions searches this directory for workflow files.
-
-2.  Create a `docs` directory at your project root and copy all remaining template files into this directory.
-
-### Modify the GitHub Actions workflow
-
-The GitHub Actions workflow that builds and deploys your site to Github Pages is defined by the `pages.yml` file. You'll need to edit this file to that so that your build and deploy steps look to your `docs` directory, rather than the project root.
-
-1.  Set the default `working-directory` param for the build job.
-
-    ```yaml
-    build:
-      runs-on: ubuntu-latest
-      defaults:
-        run:
-          working-directory: docs
-    ```
-
-2.  Set the `working-directory` param for the Setup Ruby step.
-
-    ```yaml
-    - name: Setup Ruby
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: '3.1'
-          bundler-cache: true
-          cache-version: 0
-          working-directory: '${{ github.workspace }}/docs'
-    ```
-
-3.  Set the path param for the Upload artifact step:
-
-    ```yaml
-    - name: Upload artifact
-        uses: actions/upload-pages-artifact@v1
-        with:
-          path: "docs/_site/"
-    ```
-
-4.  Modify the trigger so that only changes within the `docs` directory start the workflow. Otherwise, every change to your project (even those that don't affect the docs) would trigger a new site build and deploy.
-
-    ```yaml
-    on:
-      push:
-        branches:
-          - "main"
-        paths:
-          - "docs/**"
-    ```
+- **Deploy to GitHub Pages** ([`.github/workflows/pages.yml`](.github/workflows/pages.yml)): Builds and deploys the site to [https://winnvm.github.io](https://winnvm.github.io) on pushes to `master`, or when triggered manually via `workflow_dispatch`.
+- **PR build check** ([`.github/workflows/pr-build.yml`](.github/workflows/pr-build.yml)): Runs `bundle exec jekyll build --strict_front_matter` on pull requests targeting `master` or `develop` and uploads `_site` as a build artifact.
+- **Dependency updates** ([`.github/dependabot.yml`](.github/dependabot.yml)): Dependabot checks Bundler dependencies daily and opens PRs against `develop`.
 
 ## Licensing and Attribution
 
-This repository is licensed under the [MIT License]. You are generally free to reuse or extend upon this code as you see fit; just include the original copy of the license (which is preserved when you "make a template"). While it's not necessary, we'd love to hear from you if you do use this template, and how we can improve it for future use!
+This repository is licensed under the [MIT License](LICENSE).
 
-The deployment GitHub Actions workflow is heavily based on GitHub's mixed-party [starter workflows]. A copy of their MIT License is available in [actions/starter-workflows].
+Originally scaffolded from [just-the-docs-template] using the [Just the Docs] theme. The GitHub Pages deployment workflow is based on GitHub's [starter workflows] ([license][actions/starter-workflows]).
 
-----
-
-[^1]: [It can take up to 10 minutes for changes to your site to publish after you push the changes to GitHub](https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/creating-a-github-pages-site-with-jekyll#creating-your-site).
-
+[WinNvm]: https://github.com/winnvm/winnvm
 [Jekyll]: https://jekyllrb.com
 [Just the Docs]: https://just-the-docs.github.io/just-the-docs/
 [GitHub Pages]: https://docs.github.com/en/pages
-[GitHub Pages / Actions workflow]: https://github.blog/changelog/2022-07-27-github-pages-custom-github-actions-workflows-beta/
 [Bundler]: https://bundler.io
-[use this template]: https://github.com/just-the-docs/just-the-docs-template/generate
-[`jekyll-default-layout`]: https://github.com/benbalter/jekyll-default-layout
-[`jekyll-seo-tag`]: https://jekyll.github.io/jekyll-seo-tag
-[MIT License]: https://en.wikipedia.org/wiki/MIT_License
+[just-the-docs-template]: https://github.com/just-the-docs/just-the-docs-template
 [starter workflows]: https://github.com/actions/starter-workflows/blob/main/pages/jekyll.yml
 [actions/starter-workflows]: https://github.com/actions/starter-workflows/blob/main/LICENSE
