@@ -1,4 +1,4 @@
-.PHONY: install build clean run
+.PHONY: clean install build run
 
 # Install Ruby gem dependencies
 install:
