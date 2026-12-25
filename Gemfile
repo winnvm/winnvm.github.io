@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # ruby=ruby-3.4.8
 source 'https://rubygems.org'
 
