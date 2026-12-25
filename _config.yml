@@ -42,3 +42,8 @@ aux_links:
 aux_links_new_tab: true
 
 heading_anchors: true
+
+sass:
+  quiet_deps: true
+  silence_deprecations:
+    - import
