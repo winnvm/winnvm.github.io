@@ -1,4 +1,4 @@
-.PHONY: install build run
+.PHONY: install build clean run
 
 # Install Ruby gem dependencies
 install:
@@ -8,7 +8,10 @@ install:
 build: install
 	bundle exec jekyll build
 
-# Clean and serve the Jekyll site locally with live reload
-run: install
+# Clean generated Jekyll site and cache files
+clean:
 	bundle exec jekyll clean
+
+# Clean and serve the Jekyll site locally with live reload
+run: install clean
 	bundle exec jekyll serve --livereload --livereload_port 8888 --draft --host 0.0.0.0

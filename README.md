@@ -50,6 +50,7 @@ Targets are defined in [`Makefile`](Makefile) (`build` and `run` run `install` f
 ```sh
 make install  # Install Ruby gem dependencies
 make build    # Build the Jekyll site
+make clean    # Clean generated Jekyll site and cache files
 make run      # Clean and serve locally with live reload
 ```
 
@@ -61,6 +62,7 @@ Recipes are defined in [`Justfile`](Justfile) (`build` and `run` run `install` f
 just          # List available recipes
 just install  # Install Ruby gem dependencies
 just build    # Build the Jekyll site
+just clean    # Clean generated Jekyll site and cache files
 just run      # Clean and serve locally with live reload
 ```
 
